@@ -5,14 +5,17 @@ using namespace std;
 bool printdigits(int num){
     int count=0;
     int i;
-    for(i=2;i<=num-1;i++){
+    if(num==0||num==1){
+        return false;
+    }
+    for(i=1;i<=num-1;i++){
 if(num%i == 0){
     count++;
 }
  }
 
 
-return count<=0;
+return count<=1;
 }
     
 int main(){
