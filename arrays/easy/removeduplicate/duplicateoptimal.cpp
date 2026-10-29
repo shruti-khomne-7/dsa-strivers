@@ -14,6 +14,7 @@ arr[j]=arr[i];
 }
 }
 return j+1;
+
 }
 
 int main(){

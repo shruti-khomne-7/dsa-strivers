@@ -7,6 +7,7 @@ while(x>0){
 ans+=(x%2)+'0';
 x=x/2;
 }
+
 reverse(ans.begin(),ans.end());
 return ans;
 

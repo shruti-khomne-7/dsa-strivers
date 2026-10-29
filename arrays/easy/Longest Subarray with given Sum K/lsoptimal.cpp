@@ -1,44 +1,44 @@
+
 #include <bits/stdc++.h>
 using namespace std;
 
-class Solution{
+class Solution
+{
 public:
-    // Function to find the length of longest subarray having sum k
-    int longestSubarray(vector<int> &nums, int k){
-        int i=0,j=0;
-        int n=nums.size();
-        int sum=0;
-        int maxlength=0;
-         while(j<n){
-while(sum<k){
-sum+=nums[j];
-j++;
-
+   int longestSubarray(vector<int> &nums, int k){
+int n=nums.size();
+int left=0;
+int right =0;
+int sum=nums[0];
+int len=0;
+int maxlen=0;
+while(right<n){
+    while(left<=right && sum>k){
+        sum -= nums[left];
+        left++;
+    }
+    if(sum==k){
+        len=(right-left+1);
+        maxlen=max(maxlen,(right-left+1));
 }
-if(sum==k){
-maxlength=max(maxlength,j-i+1);
-j++;
+    right++;
+    if(n<right){
+    sum += nums[right];}
 }
-if(sum>k){
-    sum-=nums[i];
-    i++;
-}
-         }
-  return maxlength;  }
+        
+    return maxlen;}
 };
 
-int main() {
-	vector<int> nums = {10, 5, 2, 7, 1, 9};
-    int k = 9;
+int main()
+{
+    vector<int> a = { 5,2,3,1,2,1,1,1,1,1 };
+    int k = 5;
+
+    // Create an instance of the Solution class
+    Solution solution;
+    // Function call to get the result
+    int len = solution.longestSubarray(a, k);
     
-	// Creating an object of Solution class
-	Solution sol;
-
-	/* Function call to find the length
-	of longest subarray having sum k */
-	int ans = sol.longestSubarray(nums, k);
-
-	cout << "The length of longest subarray having sum k is: " << ans;
-
-	return 0;
+    cout << "The length of the longest subarray is: " << len << "\n";
+    return 0;
 }
